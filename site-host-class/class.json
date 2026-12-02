@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/site-host-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Site host",
   "summary": "Runs a shop's Next.js application on the owner's machine or a hosting provider: security headers, environment check, deployment steps and provider costs",
   "category": "devices-and-hosts/web",
@@ -9,7 +9,7 @@
   "provides": [
     {
       "type": "com.clodhub/site-host",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "classes/site-host-class/site-host.json",
       "modules": {
         "server": [
@@ -41,7 +41,7 @@
   "inventory": [
     {
       "path": "classes/site-host-class/check.mjs",
-      "digest": "350f99df710cddfdcee2e524ac7846ee1eed2520ff26be4971ce40bdd9ce3bd9"
+      "digest": "3811a7eebff042f53fdf812443c7f97e69bceafc04cff78583be668f1f66feb0"
     },
     {
       "path": "classes/site-host-class/runtime.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "classes/site-host-class/site-host.json",
-      "digest": "2bf2c2ffceb2eae5818a4bbe57b9f2bd8382312ce3e33d349ac29fb88050a035"
+      "digest": "15a8edf937eaee22adfcd468f06a893b1b7f6f2f3f93a7c487df9d49daa1990e"
     }
   ],
   "verification": [

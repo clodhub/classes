@@ -7,28 +7,28 @@ const noNetwork = async () => {
   throw new Error('the mail class checks make no requests');
 };
 const env = { SHOP_MAIL_FROM: 'bookings@example.com', SHOP_MAIL_OWNER: 'hello@example.com' };
-const settings = { senderName: 'Example Studio', fromVariable: 'SHOP_MAIL_FROM', businessVariable: 'SHOP_MAIL_OWNER' };
+const settings = { senderName: 'Example Shop', fromVariable: 'SHOP_MAIL_FROM', businessVariable: 'SHOP_MAIL_OWNER' };
 const create = (options = {}) => m.createMail({ simulate: true, env, settings, fetch: noNetwork, ...options });
 
-// The sender and the shop's address come from the variables the settings name.
+// The sender and the business address come from the variables the settings name.
 const mail = create();
 assert.equal(mail.mode, 'simulated');
-assert.equal(mail.from, 'Example Studio <bookings@example.com>');
+assert.equal(mail.from, 'Example Shop <bookings@example.com>');
 assert.equal(mail.business, 'hello@example.com');
 const unset = create({ env: {} });
 assert.deepEqual([unset.from, unset.business], ['', '']);
 assert.equal(create({ env: { ...env, SHOP_MAIL_FROM: 'bookings' } }).from, '');
-assert.equal(create({ senderName: 'Salón Ejemplo' }).from, '"Salón Ejemplo" <bookings@example.com>');
-assert.equal(create({ senderName: 'Studio "Uno", Madrid' }).from, '"Studio \\"Uno\\", Madrid" <bookings@example.com>');
-assert.throws(() => create({ settings: { ...settings, senderName: 'Salón' } }), RangeError);
+assert.equal(create({ senderName: 'Tienda Pequeña' }).from, '"Tienda Pequeña" <bookings@example.com>');
+assert.equal(create({ senderName: 'Shop "Uno", Example Town' }).from, '"Shop \\"Uno\\", Example Town" <bookings@example.com>');
+assert.throws(() => create({ settings: { ...settings, senderName: 'Pequeña' } }), RangeError);
 assert.throws(() => create({ settings: { ...settings, fromVariable: 'shop_mail_from' } }), RangeError);
-assert.throws(() => create({ senderName: 'Example\nStudio' }), RangeError);
+assert.throws(() => create({ senderName: 'Example\nShop' }), RangeError);
 assert.throws(() => create({ senderName: '' }), RangeError);
 
 // Sends land in the outbox in order, as copies of what was given.
 const first = { to: 'ana@example.com', replyTo: 'hello@example.com', subject: 'Your booking is confirmed', html: '<p>See you on 5 June at 10:00.</p>' };
 const second = {
-  to: ['hello@example.com', 'owner@example.com'], subject: 'New booking: Relaxing Massage', text: 'Ana booked 5 June at 10:00.',
+  to: ['hello@example.com', 'owner@example.com'], subject: 'New booking: Example service 1', text: 'Ana booked 5 June at 10:00.',
   html: '<p>Ana booked 5 June at 10:00.</p><img src="cid:qrcode">',
   attachments: [{ filename: 'qrcode.png', content: 'iVBORw0KGgo=', contentType: 'image/png', contentId: 'qrcode' }],
 };
@@ -46,7 +46,7 @@ try {
 } catch {
   // A frozen copy refuses the change, which is as good.
 }
-assert.deepEqual(mail.outbox().map((message) => message.subject), ['Your booking is confirmed', 'New booking: Relaxing Massage']);
+assert.deepEqual(mail.outbox().map((message) => message.subject), ['Your booking is confirmed', 'New booking: Example service 1']);
 assert.deepEqual(mail.outbox()[1].to, ['hello@example.com', 'owner@example.com']);
 assert.equal(mail.outbox()[1].attachments[0].filename, 'qrcode.png');
 assert.deepEqual(create().outbox(), []);
@@ -96,7 +96,7 @@ assert.equal((await mail.send({ ...valid(), to: Array.from({ length: 50 }, (_, i
 // Escaping and addresses.
 assert.equal(m.escapeHtml(`<a href="x">Tom & Jerry's</a>`), '&lt;a href=&quot;x&quot;&gt;Tom &amp; Jerry&#39;s&lt;/a&gt;');
 assert.equal(m.escapeHtml('&amp;'), '&amp;amp;');
-assert.equal(m.escapeHtml('Masaje relajante, 60 € (María)'), 'Masaje relajante, 60 € (María)');
+assert.equal(m.escapeHtml('Servicio de ejemplo 1, 60 € (María)'), 'Servicio de ejemplo 1, 60 € (María)');
 assert.deepEqual([m.escapeHtml(null), m.escapeHtml(undefined), m.escapeHtml(42)], ['', '', '42']);
 for (const address of ['ana@example.com', 'ana.ruiz+gifts@mail.example.es', "o'brien@example.ie", 'a@b.co', 'ana@xn--bcher-kva.example']) {
   assert.equal(m.isEmailAddress(address), true, address);

@@ -31,88 +31,78 @@ const lengths = { '45 minutes': 45, '60 minutos (Medio)': 60, '30 minutes - 1 ar
   '2 areas - 45 minutes': 45, 'Pack of 5 sessions': null };
 for (const [label, minutes] of Object.entries(lengths)) assert.equal(m.minutesOf(label), minutes, label);
 assert.equal(m.slugify('Hands & Feet Care'), 'hands-feet-care');
-assert.equal(m.slugify('Masaje Relajante Ñandú'), 'masaje-relajante-nandu');
+assert.equal(m.slugify('Categoría de ejemplo Ñandú'), 'categoria-de-ejemplo-nandu');
 
-// One item file in English and one in Spanish.
-const english = `# Relaxing Massage
+// One item file in English and one in Spanish: the sections are the file's own, in its order, and the price section is the one
+// holding a table, whatever its heading.
+const english = `# Example service 1
 
-A slow, *full-body* massage with warm oil.
+A slow, *careful* lorem ipsum dolor sit amet.
 
-## Treatment details
+## What's included
 
-| Duration | Price |
+Lorem ipsum dolor sit amet.
+
+- One **bold** item
+- A second item
+
+## Prices
+
+| Length | Price |
 |---|---|
 | 45 minutes | 60 € |
 | 60 minutes | €75.50 |
 | **Packs** | |
 
-## Benefits
+## Good to know
 
-- Relieves **muscle** tension
-- Improves sleep
+Consectetur adipiscing elit.
 
-## What to expect
-
-Long, gentle strokes.
-
-## Recommended for
-
-- Stress
-
-## Aftercare recommendations
-
-- Drink water
+Sed do eiusmod tempor.
 `;
-const spanish = `# Masaje relajante
+const spanish = `# Servicio de ejemplo 1
 
-Un masaje lento con aceite templado.
+Un lorem ipsum lento.
 
-## Detalles del tratamiento
+## Qué incluye
 
-| Zona | Precio | Duración |
+- Un elemento
+
+## Tarifas
+
+| Opción | Precio | Duración |
 |:--|:-:|--:|
-| Espalda | 60 € | 45 minutos |
-| Cuerpo entero | 75,50 € | 60 minutos |
+| Corta | 60 € | 45 minutos |
+| Larga | 75,50 € | 60 minutos |
 
-## Beneficios
+## Conviene saber
 
-- Alivia la tensión
-
-## Qué esperar
-
-Movimientos largos.
-
-## Recomendado para
-
-- Estrés
-
-## Recomendaciones post-tratamiento
-
-- Beber agua
+Adipiscing elit.
 `;
-const parsedEnglish = m.parseItemMarkdown(english, m.defaultHeadings, parsePrice, 'EUR');
-assert.equal(parsedEnglish.title, 'Relaxing Massage');
-assert.equal(parsedEnglish.description, 'A slow, full-body massage with warm oil.');
+const parsedEnglish = m.parseItemMarkdown(english, parsePrice, 'EUR');
+assert.equal(parsedEnglish.title, 'Example service 1');
+assert.equal(parsedEnglish.summary, 'A slow, careful lorem ipsum dolor sit amet.');
 assert.deepEqual(parsedEnglish.options, [{ label: '45 minutes', minutes: 45, price: 6000, priceText: '60 €' },
   { label: '60 minutes', minutes: 60, price: 7550, priceText: '€75.50' }]);
-assert.deepEqual(parsedEnglish.benefits, ['Relieves muscle tension', 'Improves sleep']);
-assert.equal(parsedEnglish.whatToExpect, 'Long, gentle strokes.');
-assert.deepEqual([parsedEnglish.recommendedFor, parsedEnglish.aftercare], [['Stress'], ['Drink water']]);
+assert.deepEqual(parsedEnglish.sections, [
+  { heading: "What's included", paragraphs: ['Lorem ipsum dolor sit amet.'], bullets: ['One bold item', 'A second item'] },
+  { heading: 'Good to know', paragraphs: ['Consectetur adipiscing elit.', 'Sed do eiusmod tempor.'], bullets: [] }]);
 assert.equal(parsedEnglish.warnings.length, 1);
-const parsedSpanish = m.parseItemMarkdown(spanish, m.defaultHeadings, parsePrice, 'EUR');
-assert.equal(parsedSpanish.title, 'Masaje relajante');
+const parsedSpanish = m.parseItemMarkdown(spanish, parsePrice, 'EUR');
+assert.equal(parsedSpanish.title, 'Servicio de ejemplo 1');
 assert.deepEqual(parsedSpanish.options.map((option) => [option.label, option.minutes, option.price, option.priceText]),
-  [['Espalda - 45 minutos', 45, 6000, '60 €'], ['Cuerpo entero - 60 minutos', 60, 7550, '75,50 €']]);
-assert.deepEqual([parsedSpanish.benefits, parsedSpanish.whatToExpect, parsedSpanish.aftercare], [['Alivia la tensión'], 'Movimientos largos.', ['Beber agua']]);
+  [['Corta - 45 minutos', 45, 6000, '60 €'], ['Larga - 60 minutos', 60, 7550, '75,50 €']]);
+assert.deepEqual(parsedSpanish.sections.map((section) => section.heading), ['Qué incluye', 'Conviene saber']);
+assert.deepEqual(parsedSpanish.warnings, []);
 assert.ok(calls.length > 0 && calls.every((currency) => currency === 'EUR'));
-for (const [language, headings] of Object.entries({ fr: ['Prix', 'Bienfaits', 'À quoi s\'attendre', 'Recommandé pour', 'Conseils après le soin'],
-  de: ['Details der Behandlung', 'Vorteile', 'Was Sie erwartet', 'Empfohlen für', 'Pflegehinweise'], en: ['PRICES', 'Benefits', 'What to expect', 'Recommended for', 'Aftercare recommendations'],
-  es: ['Precios', 'Beneficios', 'Qué esperar', 'Recomendado para', 'Recomendaciones post tratamiento'] })) {
-  const parsed = m.parseItemMarkdown(`# T\n\n## ${headings[0]}\n\n| a | b |\n|---|---|\n| 30 min | 35 € |\n\n## ${headings[1]}\n\n- b\n\n## ${headings[2]}\n\nE.\n\n## ${headings[3]}\n\n- r\n\n## ${headings[4]}\n\n- a\n`,
-    m.defaultHeadings, parsePrice, 'EUR');
-  assert.deepEqual([parsed.options.length, parsed.benefits, parsed.whatToExpect, parsed.recommendedFor, parsed.aftercare], [1, ['b'], 'E.', ['r'], ['a']], language);
+for (const [prices, first, second] of [['Prix', 'Ce qui est inclus', 'Bon à savoir'], ['Preise', 'Was enthalten ist', 'Gut zu wissen'],
+  ['Prijzen', 'Inbegrepen', 'Goed om te weten']]) {
+  const parsed = m.parseItemMarkdown(`# T\n\n## ${first}\n\n- a\n\n## ${prices}\n\n| a | b |\n|---|---|\n| 30 min | 35 € |\n\n## ${second}\n\nE.\n`, parsePrice, 'EUR');
+  assert.deepEqual([parsed.options.length, parsed.sections], [1, [{ heading: first, paragraphs: [], bullets: ['a'] },
+    { heading: second, paragraphs: ['E.'], bullets: [] }]], prices);
 }
-assert.deepEqual(m.parseItemMarkdown('# T\n\n## Prices\n\n| a | b |\n|---|---|\n| 30 min | £35 |\n| 45 min | 40 € |\n', m.defaultHeadings, parsePrice, 'GBP').options.map((o) => o.price), [3500]);
+assert.deepEqual(m.parseItemMarkdown('# T\n\n## Prices\n\n| a | b |\n|---|---|\n| 30 min | £35 |\n| 45 min | 40 € |\n', parsePrice, 'GBP').options.map((o) => o.price), [3500]);
+assert.deepEqual(m.parseItemMarkdown('# T\n\nNo table.\n\n## Notes\n\nN.\n', parsePrice, 'EUR').warnings, ['no price table']);
 
 // A content folder with two categories: one in the flat layout, one with a folder per item and translated file names.
 const root = mkdtempSync(join(tmpdir(), 'shop-catalogue-class-'));
@@ -121,19 +111,20 @@ const put = (path, text) => {
   writeFileSync(join(root, path), text);
 };
 try {
-  put('content/categories.json', JSON.stringify({ Massage: { es: 'Masajes' }, 'Facial Care': { en: 'Facials', es: 'Faciales' } }));
-  put('content/Massage/Relaxing Massage.md', english);
-  put('content/Massage/Relaxing Massage.es.md', spanish);
-  put('content/Facial Care/Deep Facial/Deep Facial.md', '# Deep Facial\n\nClears the pores.\n\n## Prices\n\n| Duration | Price |\n|---|---|\n| 60 minutes | 95 € |\n');
-  put('content/Facial Care/Deep Facial/Limpieza profunda.es.md', '# Limpieza facial profunda\n\nDespeja los poros.\n\n## Precios\n\n| Duración | Precio |\n|---|---|\n| 60 minutos | 95 € |\n');
+  put('content/categories.json', JSON.stringify({ _note: 'not a category', 'Example category 1': { es: 'Categoría de ejemplo 1' },
+    'Example category 2': { en: 'Second examples', es: 'Ejemplos segundos' } }));
+  put('content/Example category 1/Example service 1.md', english);
+  put('content/Example category 1/Example service 1.es.md', spanish);
+  put('content/Example category 2/Example service 2/Example service 2.md', '# Example service 2\n\nLorem.\n\n## Prices\n\n| Length | Price |\n|---|---|\n| 60 minutes | 95 € |\n');
+  put('content/Example category 2/Example service 2/Servicio de ejemplo 2.es.md', '# Servicio de ejemplo 2\n\nLorem.\n\n## Precios\n\n| Duración | Precio |\n|---|---|\n| 60 minutos | 95 € |\n');
   put('content/_drafts/Draft.md', english);
-  put('public/icons/relaxing-massage.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>');
-  put('public/categories/massage.png', 'image');
+  put('public/icons/example-service-1.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>');
+  put('public/categories/example-category-1.png', 'image');
   calls.length = 0;
   const assets = { iconDir: join(root, 'public/icons'), iconUrl: '/icons', categoryImageDir: join(root, 'public/categories'), categoryImageUrl: '/categories' };
   const { catalogues, warnings, errors } = await m.buildCatalogues({ root: join(root, 'content'), languages: ['en', 'es'], fileLanguage: 'en', currency: 'EUR', parsePrice, assets });
   assert.deepEqual(errors, []);
-  assert.ok(warnings.some((warning) => warning.includes('no icon deep-facial')));
+  assert.ok(warnings.some((warning) => warning.includes('no icon example-service-2')));
   assert.ok(calls.every((currency) => currency === 'EUR'));
   assert.deepEqual(Object.keys(catalogues), ['en', 'es']);
   for (const language of ['en', 'es']) {
@@ -142,63 +133,64 @@ try {
     assert.equal(catalogues[language].currency, 'EUR');
   }
   const shape = (catalogue) => catalogue.categories.map((category) => [category.slug, category.name, category.image, category.items.map((item) => [item.slug, item.title, item.icon])]);
-  assert.deepEqual(shape(catalogues.en), [['facial-care', 'Facials', null, [['deep-facial', 'Deep Facial', null]]],
-    ['massage', 'Massage', '/categories/massage.png', [['relaxing-massage', 'Relaxing Massage', '/icons/relaxing-massage.svg']]]]);
-  assert.deepEqual(shape(catalogues.es), [['facial-care', 'Faciales', null, [['deep-facial', 'Limpieza facial profunda', null]]],
-    ['massage', 'Masajes', '/categories/massage.png', [['relaxing-massage', 'Masaje relajante', '/icons/relaxing-massage.svg']]]]);
+  assert.deepEqual(shape(catalogues.en), [['example-category-1', 'Example category 1', '/categories/example-category-1.png', [['example-service-1', 'Example service 1', '/icons/example-service-1.svg']]],
+    ['example-category-2', 'Second examples', null, [['example-service-2', 'Example service 2', null]]]]);
+  assert.deepEqual(shape(catalogues.es), [['example-category-1', 'Categoría de ejemplo 1', '/categories/example-category-1.png', [['example-service-1', 'Servicio de ejemplo 1', '/icons/example-service-1.svg']]],
+    ['example-category-2', 'Ejemplos segundos', null, [['example-service-2', 'Servicio de ejemplo 2', null]]]]);
+  assert.deepEqual(catalogues.es.categories[0].items[0].sections.map((section) => section.heading), ['Qué incluye', 'Conviene saber']);
 
   // The queries the pages ask, a language without a catalogue, search.
   const query = m.createCatalogueQuery(catalogues, { fallbackLanguage: 'en' });
   assert.deepEqual(query.languages(), ['en', 'es']);
-  assert.deepEqual(query.categories('es'), [{ slug: 'facial-care', name: 'Faciales', image: null, itemCount: 1, minPrice: 9500 },
-    { slug: 'massage', name: 'Masajes', image: '/categories/massage.png', itemCount: 1, minPrice: 6000 }]);
-  assert.equal(query.category('massage', 'en').items.length, 1);
-  assert.equal(query.category('nails', 'en'), null);
-  assert.equal(query.item('relaxing-massage', 'es').title, 'Masaje relajante');
-  assert.equal(query.item('relaxing-massage', 'fr').title, 'Relaxing Massage');
-  assert.equal(query.item('relaxing-massage', 'es-MX').title, 'Masaje relajante');
+  assert.deepEqual(query.categories('es'), [{ slug: 'example-category-1', name: 'Categoría de ejemplo 1', image: '/categories/example-category-1.png', itemCount: 1, minPrice: 6000 },
+    { slug: 'example-category-2', name: 'Ejemplos segundos', image: null, itemCount: 1, minPrice: 9500 }]);
+  assert.equal(query.category('example-category-1', 'en').items.length, 1);
+  assert.equal(query.category('none', 'en'), null);
+  assert.equal(query.item('example-service-1', 'es').title, 'Servicio de ejemplo 1');
+  assert.equal(query.item('example-service-1', 'fr').title, 'Example service 1');
+  assert.equal(query.item('example-service-1', 'es-MX').title, 'Servicio de ejemplo 1');
   assert.equal(query.item('missing', 'en'), null);
-  assert.deepEqual(query.items('en').map((item) => item.slug), ['deep-facial', 'relaxing-massage']);
-  assert.deepEqual(query.option('relaxing-massage', 60, 'es'), { label: 'Cuerpo entero - 60 minutos', minutes: 60, price: 7550, priceText: '75,50 €' });
-  assert.equal(query.option('relaxing-massage', 30, 'es'), null);
-  assert.deepEqual(query.index(), [{ slug: 'deep-facial', categorySlug: 'facial-care' }, { slug: 'relaxing-massage', categorySlug: 'massage' }]);
-  assert.deepEqual(query.search('MASAJE', 'es'), [{ kind: 'category', slug: 'massage', categorySlug: 'massage', name: 'Masajes' },
-    { kind: 'item', slug: 'relaxing-massage', categorySlug: 'massage', name: 'Masaje relajante' }]);
-  assert.deepEqual(query.search('profunda limpieza', 'es').map((result) => result.slug), ['deep-facial']);
-  assert.deepEqual(query.search('masaje', 'es', 1).map((result) => result.kind), ['category']);
+  assert.deepEqual(query.items('en').map((item) => item.slug), ['example-service-1', 'example-service-2']);
+  assert.deepEqual(query.option('example-service-1', 60, 'es'), { label: 'Larga - 60 minutos', minutes: 60, price: 7550, priceText: '75,50 €' });
+  assert.equal(query.option('example-service-1', 30, 'es'), null);
+  assert.deepEqual(query.index(), [{ slug: 'example-service-1', categorySlug: 'example-category-1' }, { slug: 'example-service-2', categorySlug: 'example-category-2' }]);
+  assert.deepEqual(query.search('EJEMPLO 1', 'es'), [{ kind: 'category', slug: 'example-category-1', categorySlug: 'example-category-1', name: 'Categoría de ejemplo 1' },
+    { kind: 'item', slug: 'example-service-1', categorySlug: 'example-category-1', name: 'Servicio de ejemplo 1' }]);
+  assert.deepEqual(query.search('servicio 2', 'es').map((result) => result.slug), ['example-service-2']);
+  assert.deepEqual(query.search('ejemplo', 'es', 1).map((result) => result.kind), ['category']);
   assert.deepEqual(query.search('  ', 'es'), []);
   assert.throws(() => m.createCatalogueQuery({}), RangeError);
   assert.throws(() => m.createCatalogueQuery(catalogues, { fallbackLanguage: 'de' }), RangeError);
   assert.throws(() => m.createCatalogueQuery({ en: catalogues.es }), RangeError);
-  assert.ok(m.validateCatalogue({ ...catalogues.en, format: 2 }).length > 0);
-  assert.ok(m.validateCatalogue({ format: 1, language: 'en', currency: 'EUR', categories: [{ slug: 'x', name: 'X', image: null, items: 'none' }] }).length > 0);
+  assert.ok(m.validateCatalogue({ ...catalogues.en, format: 1 }).length > 0);
+  assert.ok(m.validateCatalogue({ format: 2, language: 'en', currency: 'EUR', categories: [{ slug: 'x', name: 'X', image: null, items: 'none' }] }).length > 0);
 
   // Writing the catalogues for the pages.
   const written = await m.writeCatalogues(join(root, 'generated'), catalogues);
   assert.deepEqual(written.map((path) => path.split(/[\\/]/).at(-1)), ['catalogue-en.json', 'catalogue-es.json']);
   assert.deepEqual(JSON.parse(readFileSync(written[0], 'utf8')), catalogues.en);
-  await assert.rejects(m.writeCatalogues(join(root, 'generated'), { en: { ...catalogues.en, format: 2 } }), RangeError);
+  await assert.rejects(m.writeCatalogues(join(root, 'generated'), { en: { ...catalogues.en, format: 1 } }), RangeError);
 
   // File languages: a suffix names its language whatever fileLanguage is; a file without one is in fileLanguage; two are an error.
-  put('second/Massage/Stones.md', '# Piedras\n\n## Precios\n\n| a | b |\n|---|---|\n| 30 minutos | 55 € |\n');
-  put('second/Massage/Stones.en.md', '# Stones\n\n## Prices\n\n| a | b |\n|---|---|\n| 30 minutes | 55 € |\n');
+  put('second/Things/Item.md', '# Elemento\n\n## Precios\n\n| a | b |\n|---|---|\n| 30 minutos | 55 € |\n');
+  put('second/Things/Item.en.md', '# Item\n\n## Prices\n\n| a | b |\n|---|---|\n| 30 minutes | 55 € |\n');
   const second = await m.buildCatalogues({ root: join(root, 'second'), languages: ['en', 'es'], fileLanguage: 'es', currency: 'EUR', parsePrice });
   assert.deepEqual(second.errors, []);
-  assert.deepEqual([second.catalogues.en.categories[0].items[0].title, second.catalogues.es.categories[0].items[0].title], ['Stones', 'Piedras']);
-  put('third/Massage/Stones.md', '# Stones\n');
-  put('third/Massage/Stones.en.md', '# Stones\n');
-  put('third/Massage/Stones.es.md', '# Piedras\n');
+  assert.deepEqual([second.catalogues.en.categories[0].items[0].title, second.catalogues.es.categories[0].items[0].title], ['Item', 'Elemento']);
+  put('third/Things/Item.md', '# Item\n');
+  put('third/Things/Item.en.md', '# Item\n');
+  put('third/Things/Item.es.md', '# Elemento\n');
   const third = await m.buildCatalogues({ root: join(root, 'third'), languages: ['en', 'es'], fileLanguage: 'en', currency: 'EUR', parsePrice });
   assert.equal(third.errors.length, 1);
-  assert.ok(third.errors[0].includes('Stones.md') && third.errors[0].includes('Stones.en.md'));
+  assert.ok(third.errors[0].includes('Item.md') && third.errors[0].includes('Item.en.md'));
   assert.deepEqual(third.catalogues.en.categories, []);
   // A language without its own file shows the fileLanguage text; an item without a fileLanguage file is left out.
   const wider = await m.buildCatalogues({ root: join(root, 'content'), languages: ['en', 'es', 'fr'], fileLanguage: 'en', currency: 'EUR', parsePrice });
   assert.deepEqual(wider.errors, []);
-  assert.equal(wider.catalogues.fr.categories.find((category) => category.slug === 'massage').items[0].title, 'Relaxing Massage');
-  assert.equal(wider.catalogues.es.categories.find((category) => category.slug === 'massage').items[0].title, 'Masaje relajante');
-  assert.ok(wider.warnings.some((warning) => warning.includes('Relaxing Massage') && warning.includes('fr')));
-  put('fourth/Massage/Piedras.es.md', '# Piedras\n');
+  assert.equal(wider.catalogues.fr.categories.find((category) => category.slug === 'example-category-1').items[0].title, 'Example service 1');
+  assert.equal(wider.catalogues.es.categories.find((category) => category.slug === 'example-category-1').items[0].title, 'Servicio de ejemplo 1');
+  assert.ok(wider.warnings.some((warning) => warning.includes('Example service 1') && warning.includes('fr')));
+  put('fourth/Things/Elemento.es.md', '# Elemento\n');
   assert.deepEqual((await m.buildCatalogues({ root: join(root, 'fourth'), languages: ['en', 'es'], currency: 'EUR', parsePrice })).catalogues.es.categories, []);
   await assert.rejects(m.buildCatalogues({ root: join(root, 'content'), languages: ['en', 'es'], fileLanguage: 'fr', currency: 'EUR', parsePrice }), RangeError);
   await assert.rejects(m.buildCatalogues({ root: join(root, 'content'), languages: ['en', 'es'], currency: 'EUR', parsePrice, assets: { iconDir: 'x' } }), RangeError);

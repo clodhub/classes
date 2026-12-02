@@ -2,7 +2,7 @@
   "openrpc": "1.3.2",
   "info": {
     "title": "com.clodhub/site-host",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Where and how the shop's Next.js application runs: on the owner's machine behind a TLS proxy, or on a hosting provider. Gives the security headers and next.config, checks the environment before a deployment, lists the deployment steps for each provider and states their costs and limits. Server only."
   },
   "methods": [
@@ -38,7 +38,7 @@
           "schema": {
             "type": "string",
             "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9_/-]*)?$",
-            "description": "The shop's public address, such as https://studio.example.com; a site may live under a path."
+            "description": "The shop's public address, such as https://shop.example.com; a site may live under a path."
           }
         }
       ],
@@ -96,7 +96,7 @@
               "siteAddress": {
                 "type": "string",
                 "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9_/-]*)?$",
-                "description": "The shop's public address, such as https://studio.example.com; a site may live under a path."
+                "description": "The shop's public address, such as https://shop.example.com; a site may live under a path."
               }
             },
             "additionalProperties": false
@@ -328,7 +328,7 @@
           "siteAddress": {
             "type": "string",
             "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9_/-]*)?$",
-            "description": "The shop's public address, such as https://studio.example.com; a site may live under a path."
+            "description": "The shop's public address, such as https://shop.example.com; a site may live under a path."
           },
           "accountReference": {
             "oneOf": [
@@ -413,7 +413,7 @@
           "siteAddress": {
             "type": "string",
             "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?(/[A-Za-z0-9_/-]*)?$",
-            "description": "The shop's public address, such as https://studio.example.com; a site may live under a path."
+            "description": "The shop's public address, such as https://shop.example.com; a site may live under a path."
           },
           "accountReference": {
             "oneOf": [

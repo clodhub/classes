@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/site-metadata-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Site metadata",
   "summary": "schema.org structured data for a local business, page metadata with an address per language, sitemap.xml and robots.txt",
   "category": "presentation/page-sections",
@@ -9,7 +9,7 @@
   "provides": [
     {
       "type": "com.clodhub/site-metadata",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "classes/site-metadata-class/site-metadata.json",
       "modules": {
         "server": [
@@ -33,7 +33,7 @@
   "inventory": [
     {
       "path": "classes/site-metadata-class/check.mjs",
-      "digest": "698367f662011fedfd18720ad38c32b0f292d2380d1917c84ca86f7133d37ea0"
+      "digest": "7e19280abcd9194666951c2b94a2c535fd57dfd466791236879a034e804ef880"
     },
     {
       "path": "classes/site-metadata-class/runtime.mjs",
@@ -41,7 +41,7 @@
     },
     {
       "path": "classes/site-metadata-class/site-metadata.json",
-      "digest": "9b1196c04aa25bf53b3f11b04f968afb4963cce7bfcf3ae46e4945e9d7529d21"
+      "digest": "e44f5fa7f5a047102654e234f122bfdadd8b1d3e417a31ba5bee333d976c08ae"
     }
   ],
   "verification": [

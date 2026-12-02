@@ -2,8 +2,8 @@
   "openrpc": "1.3.2",
   "info": {
     "title": "com.clodhub/mail",
-    "version": "1.0.0",
-    "description": "Transactional email from the shop's server: booking confirmations, gift cards and owner notices. Addresses come from environment variables the settings name, because no setting grammar holds an email address. Every implementation has a simulated mode that keeps messages in an outbox, so the shop and the class checks run without a provider account. Server only."
+    "version": "1.1.0",
+    "description": "Transactional email from an application's server, such as booking confirmations and receipts. Addresses come from environment variables the settings name, because no setting grammar holds an email address. Every implementation has a simulated mode that keeps messages in an outbox, so an application and the class checks run without a provider account. Server only."
   },
   "methods": [
     {
@@ -273,7 +273,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200,
-            "description": "The name in from, in any characters but control characters, such as the shop's name from its content; it replaces the senderName setting, whose grammar allows only ASCII letters, digits, spaces and hyphens."
+            "description": "The name in from, in any characters but control characters, such as the application's name from its content; it replaces the senderName setting, whose grammar allows only ASCII letters, digits, spaces and hyphens."
           },
           "fetch": {
             "description": "The fetch function for provider requests; the global fetch by default. A simulated client never calls it."
@@ -297,11 +297,11 @@
           },
           "from": {
             "type": "string",
-            "description": "The sender as messages carry it: the sender name, then the address the variable fromVariable names in angle brackets (Example Studio <noreply@example.com>). A name with a character other than ASCII letters, digits, spaces and hyphens is in double quotes, with a backslash before each double quote or backslash in it. Empty when the variable holds no email address."
+            "description": "The sender as messages carry it: the sender name, then the address the variable fromVariable names in angle brackets (Example Application <noreply@example.com>). A name with a character other than ASCII letters, digits, spaces and hyphens is in double quotes, with a backslash before each double quote or backslash in it. Empty when the variable holds no email address."
           },
           "business": {
             "type": "string",
-            "description": "The shop's own address, from the variable businessVariable names, for the owner's copies and for replies; empty when the variable holds no email address."
+            "description": "The application's own address, from the variable businessVariable names, for the owner's copies and for replies; empty when the variable holds no email address."
           }
         },
         "required": [

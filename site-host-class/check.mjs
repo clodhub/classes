@@ -1,7 +1,7 @@
 import { assert, load } from './runtime.mjs';
 
 const m = await load('server/index.ts');
-const site = 'https://studio.example.com';
+const site = 'https://shop.example.com';
 const header = (headers, key) => headers.find((item) => item.key.toLowerCase() === key.toLowerCase())?.value;
 
 // Providers and settings: the provider setting takes one of providers(); the address has no trailing slash.
@@ -17,7 +17,7 @@ const chosen = m.settingsFrom({ provider: providers[0], siteAddress: `${site}/`,
 assert.equal(chosen.siteAddress, site);
 assert.equal(chosen.accountReference, 'example-team');
 assert.equal(m.settingsFrom({ accountReference: 'none' }).accountReference, null);
-for (const bad of [{ provider: 'no-such-provider' }, { siteAddress: 'studio.example.com' }, { accountReference: 'Example Team' }]) {
+for (const bad of [{ provider: 'no-such-provider' }, { siteAddress: 'shop.example.com' }, { accountReference: 'Example Team' }]) {
   assert.throws(() => m.settingsFrom(bad), RangeError, JSON.stringify(bad));
 }
 const installed = m.installedSettings();

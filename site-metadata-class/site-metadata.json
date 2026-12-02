@@ -2,7 +2,7 @@
   "openrpc": "1.3.2",
   "info": {
     "title": "com.clodhub/site-metadata",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "What search engines and link previews read about a shop's site: schema.org structured data for the business, page metadata in the shape Next.js generateMetadata returns with an address for each language, sitemap.xml and robots.txt. Server only."
   },
   "methods": [
@@ -101,7 +101,7 @@
           "schema": {
             "type": "string",
             "pattern": "^/[^?#\\s]*$",
-            "description": "A page path without the language prefix, such as / or /services/massages."
+            "description": "A page path without the language prefix, such as / or /services/example-category-1."
           }
         },
         {
@@ -150,7 +150,7 @@
           "required": true,
           "schema": {
             "type": "string",
-            "description": "An http or https address such as https://studio.example.com (a site may live under a path)."
+            "description": "An http or https address such as https://shop.example.com (a site may live under a path)."
           }
         },
         {
@@ -200,7 +200,7 @@
           "required": true,
           "schema": {
             "type": "string",
-            "description": "An http or https address such as https://studio.example.com (a site may live under a path)."
+            "description": "An http or https address such as https://shop.example.com (a site may live under a path)."
           }
         },
         {
@@ -479,7 +479,7 @@
           },
           "url": {
             "type": "string",
-            "description": "An http or https address such as https://studio.example.com (a site may live under a path)."
+            "description": "An http or https address such as https://shop.example.com (a site may live under a path)."
           },
           "description": {
             "type": "string"
@@ -533,13 +533,13 @@
           },
           "image": {
             "type": "string",
-            "description": "An http or https address such as https://studio.example.com (a site may live under a path)."
+            "description": "An http or https address such as https://shop.example.com (a site may live under a path)."
           },
           "sameAs": {
             "type": "array",
             "items": {
               "type": "string",
-              "description": "An http or https address such as https://studio.example.com (a site may live under a path)."
+              "description": "An http or https address such as https://shop.example.com (a site may live under a path)."
             },
             "description": "The shop's pages elsewhere, such as its social media."
           }
@@ -566,12 +566,12 @@
           },
           "siteAddress": {
             "type": "string",
-            "description": "An http or https address such as https://studio.example.com (a site may live under a path)."
+            "description": "An http or https address such as https://shop.example.com (a site may live under a path)."
           },
           "path": {
             "type": "string",
             "pattern": "^/[^?#\\s]*$",
-            "description": "A page path without the language prefix, such as / or /services/massages."
+            "description": "A page path without the language prefix, such as / or /services/example-category-1."
           },
           "language": {
             "type": "string",
@@ -739,7 +739,7 @@
           "path": {
             "type": "string",
             "pattern": "^/[^?#\\s]*$",
-            "description": "A page path without the language prefix, such as / or /services/massages."
+            "description": "A page path without the language prefix, such as / or /services/example-category-1."
           },
           "languages": {
             "type": "array",

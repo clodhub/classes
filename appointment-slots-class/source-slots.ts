@@ -704,7 +704,7 @@ export const slotCases = [
     ]
   },
   {
-    "name": "a treatment longer than any window",
+    "name": "a service longer than any window",
     "date": "2026-03-03",
     "durationMinutes": 330,
     "bufferMinutes": 10,
@@ -785,7 +785,7 @@ export const slotCases = [
     "slots": []
   },
   {
-    "name": "a 15-minute treatment on a Saturday with one booking",
+    "name": "a 15-minute service on a Saturday with one booking",
     "date": "2026-03-07",
     "durationMinutes": 15,
     "bufferMinutes": 10,
@@ -1152,7 +1152,7 @@ export const slotCases = [
 
 export const intervalCases = [
   {
-    "name": "a booking at the studio",
+    "name": "a booking at the shop",
     "date": "2026-03-03",
     "startTime": "10:00",
     "durationMinutes": 60,
@@ -1179,7 +1179,7 @@ export const intervalCases = [
     "end": "2026-03-03T18:00:00.000Z"
   },
   {
-    "name": "a booking at the studio with a buffer of 30 is not widened",
+    "name": "a booking at the shop with a buffer of 30 is not widened",
     "date": "2026-03-03",
     "startTime": "12:00",
     "durationMinutes": 45,
@@ -1189,7 +1189,7 @@ export const intervalCases = [
     "end": "2026-03-03T11:45:00.000Z"
   },
   {
-    "name": "a summer booking of three treatments",
+    "name": "a summer booking of three services",
     "date": "2026-07-07",
     "startTime": "17:05",
     "durationMinutes": 125,

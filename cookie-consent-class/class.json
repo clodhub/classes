@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/cookie-consent-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Cookie consent",
   "summary": "The visitor's cookie consent by category, kept in a cookie shared by the sites under one parent domain, for a banner the application renders",
   "category": "people-and-accounts/preferences",
@@ -40,7 +40,7 @@
   "inventory": [
     {
       "path": "classes/cookie-consent-class/check.mjs",
-      "digest": "1d84341b3e0355bb4ac6ca07b5e3724f0d72341b54748e8796612b79cf538b06"
+      "digest": "b404f2d67e5a828cc8a425d816940c08bd0588c03e45d09260623fee3948d1d6"
     },
     {
       "path": "classes/cookie-consent-class/cookie-consent.json",

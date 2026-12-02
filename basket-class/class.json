@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/basket-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Basket",
   "summary": "A booking basket kept in the page, with totals, change notification and saved text, and the server's reading of posted lines",
   "category": "commerce/orders",
@@ -42,7 +42,7 @@
     },
     {
       "path": "classes/basket-class/check.mjs",
-      "digest": "2efdf884d6ff6c4327488319b202414c57c58015d9d2e13761af231c278afb54"
+      "digest": "b599a6d9883709a33e496a5b12c54d58993045844d3383b50ed30413f8b8859f"
     },
     {
       "path": "classes/basket-class/runtime.mjs",

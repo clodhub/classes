@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/member-pricing-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Member pricing",
   "summary": "Member plans with discounts, fixed prices or both, sign-up by a shared link approved by staff, member vouchers, and the price resolver the storefront and the server share",
   "category": "commerce/catalogue-and-pricing",
@@ -62,7 +62,7 @@
   "inventory": [
     {
       "path": "classes/member-pricing-class/check.mjs",
-      "digest": "97b958e7e9b6292923b598744253fa5c829cf07b2ac8038f6307bd24b10c0701"
+      "digest": "6e43f70f8491ffc364cb0738f0454124399c218e1c1d40de5aac2855140db3e1"
     },
     {
       "path": "classes/member-pricing-class/codes.ts",

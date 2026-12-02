@@ -1,15 +1,15 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/shop-catalogue-class",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "title": "Shop catalogue",
-  "summary": "Items with price options in several languages, built from markdown files at build time and queried by the shop's pages",
+  "summary": "Items with price options and sections of their own in several languages, built from markdown files at build time and queried by the shop's pages",
   "category": "commerce/catalogue-and-pricing",
   "presentation": "none",
   "provides": [
     {
       "type": "com.clodhub/shop-catalogue",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "path": "classes/shop-catalogue-class/shop-catalogue.json",
       "modules": {
         "web": [
@@ -41,7 +41,7 @@
   "inventory": [
     {
       "path": "classes/shop-catalogue-class/check.mjs",
-      "digest": "cb61a638450a72899737f09592fd0bb2e21f4b8ee9ff9fda9904a0879748c616"
+      "digest": "7d5783aa4fd2260d77cda5d6d837a00373a8581a0cee42d640201eb84148a683"
     },
     {
       "path": "classes/shop-catalogue-class/runtime.mjs",
@@ -49,7 +49,7 @@
     },
     {
       "path": "classes/shop-catalogue-class/shop-catalogue.json",
-      "digest": "009cc587a61ac87efa76cf4de6c9d80a01a95e4177067a157efad071daff0f59"
+      "digest": "bbcf373bc23009846dc0d660a8bd9fe7199439a378a4f8ec04f10af536767925"
     }
   ],
   "verification": [

@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/appointment-slots-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Appointment slots",
   "summary": "Free start times of a day for a booking of a given length, from opening windows and calendar busy blocks, with a buffer after each booking and a fixed step",
   "category": "scheduling/booking",
@@ -9,7 +9,7 @@
   "provides": [
     {
       "type": "com.clodhub/appointment-slots",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "classes/appointment-slots-class/appointment-slots.json",
       "modules": {
         "web": [
@@ -43,7 +43,7 @@
   "inventory": [
     {
       "path": "classes/appointment-slots-class/appointment-slots.json",
-      "digest": "0599bd31817886eba92479e7d6358f3340a5224907ae002368cb20347c0c8d34"
+      "digest": "baaf90ae941a84d1163c22b3ea36faef72643bfe8d207628693756dc1d0f5083"
     },
     {
       "path": "classes/appointment-slots-class/check.mjs",
@@ -55,7 +55,7 @@
     },
     {
       "path": "classes/appointment-slots-class/source-slots.ts",
-      "digest": "3d97cacd46210445e4ab12c3967eea12104b9de955289ee19bd02ff70e1e909d"
+      "digest": "96aa87078d07a39b7138e11099c264842fbc347a8c33aa7d8382d9dbb8b7e610"
     },
     {
       "path": "classes/appointment-slots-class/zone.ts",

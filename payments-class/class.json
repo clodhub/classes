@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/payments-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Payments",
   "summary": "Hosted checkout, signed completion events and refunds in the shop's currency, with a simulated mode",
   "category": "payments/checkout",
@@ -41,7 +41,7 @@
   "inventory": [
     {
       "path": "classes/payments-class/check.mjs",
-      "digest": "ce13dbdaf7b995eab2f0bab229ee7c9223708a489dfa3eff7502d1af46cfc859"
+      "digest": "db967f62a999daa2cd496ffef4e457aaba398ed2f728493a9bfc82854c6da840"
     },
     {
       "path": "classes/payments-class/payments.json",

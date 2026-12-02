@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/records-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Records",
   "summary": "Collections of documents with the MongoDB query subset the web shop uses, export and import",
   "category": "data-and-storage/documents",
@@ -37,7 +37,7 @@
   "inventory": [
     {
       "path": "classes/records-class/check.mjs",
-      "digest": "ac50f2e0aef05c092caa061212c4ed0fc27fec58f2b66b067770e12928ffed4b"
+      "digest": "51d7e24e6e6fd382ebce7412b77c67b5cb2c7399f2b80fd40357a49184911f04"
     },
     {
       "path": "classes/records-class/driver.mjs",

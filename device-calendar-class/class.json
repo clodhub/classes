@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/device-calendar-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Device calendar",
   "summary": "A booking added to the customer's own calendar: the system's event editor on Apple devices and Android, an .ics file on the website",
   "category": "scheduling/calendars",
@@ -37,7 +37,7 @@
   "inventory": [
     {
       "path": "classes/device-calendar-class/check.mjs",
-      "digest": "56fb79cdd756465ab638213c8b1fdf8f07e87d6124ca565a63002813ba282b73"
+      "digest": "a09f2a5ce7188d70148c8a6ad08faba5ba704a3bad10e77711bf8c3fb62618db"
     },
     {
       "path": "classes/device-calendar-class/device-calendar.json",

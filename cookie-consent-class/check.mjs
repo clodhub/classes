@@ -34,7 +34,7 @@ assert.equal(m.allows({ essential: true, analytics: true }, 'marketing'), false)
 
 // The parent domain: one level up when there is one; never for localhost, IP addresses or hosts under a top-level domain.
 assert.equal(m.parentDomain('shop.example.com'), 'example.com');
-assert.equal(m.parentDomain('Book.Studio.Example.COM.'), 'studio.example.com');
+assert.equal(m.parentDomain('Book.Shop.Example.COM.'), 'shop.example.com');
 for (const host of ['example.com', 'localhost', 'shop.localhost', '127.0.0.1', '192.168.1.20', '[::1]', '::1', 'intranet', '', null, 'bad_host.example.com']) {
   assert.equal(m.parentDomain(host), null, String(host));
 }
@@ -95,8 +95,8 @@ browser.advance(30 * 86400 + 1);
 assert.equal(store.current(), null);
 
 // A host whose parent is a public suffix keeps the choice in its host-only cookie.
-const hosted = createBrowser({ publicSuffixes: ['netlify.app'] }).page('example-studio.netlify.app');
-const hostedStore = m.createConsentStore({ document: hosted, name, categories, maxAgeDays: 30, hostname: 'example-studio.netlify.app' });
+const hosted = createBrowser({ publicSuffixes: ['netlify.app'] }).page('example-shop.netlify.app');
+const hostedStore = m.createConsentStore({ document: hosted, name, categories, maxAgeDays: 30, hostname: 'example-shop.netlify.app' });
 hostedStore.save(m.rejectAll(categories));
 assert.deepEqual(hostedStore.current(), m.rejectAll(categories));
 console.log('cookie consent class: all checks passed');

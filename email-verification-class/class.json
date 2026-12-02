@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/email-verification-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Email verification",
   "summary": "Short codes sent to an email address, kept in a records store until they expire, and a signed token that names the confirmed address, as a browser's cookie or for an app",
   "category": "people-and-accounts/identity-verification",
@@ -55,7 +55,7 @@
   "inventory": [
     {
       "path": "classes/email-verification-class/check.mjs",
-      "digest": "ee4571526e1a7ecafa0ebe47532d51c88df7b5ba290445a5fc1145ba5d2a070a"
+      "digest": "7407347d80e2ba19cec5e6c7a3f75e3b59a7d3470345e8728ee673928725d53a"
     },
     {
       "path": "classes/email-verification-class/email-code.schema.json",

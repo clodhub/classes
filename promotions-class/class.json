@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/promotions-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Promotions",
   "summary": "Packs of sessions of covered catalogue items at a discount, sold as gift cards, with an image and scheduled switching on and off",
   "category": "commerce/catalogue-and-pricing",
@@ -50,7 +50,7 @@
   "inventory": [
     {
       "path": "classes/promotions-class/check.mjs",
-      "digest": "aeab0a7abc08b9bcc349b4f19a97599c395a71434353183d56af227f881b813b"
+      "digest": "2fdc5baea1019aa317f1532d1cadd147ce88628c8fb601407997eff304f38fce"
     },
     {
       "path": "classes/promotions-class/promotion.schema.json",

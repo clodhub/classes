@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/calendar-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Calendar",
   "summary": "Events on calendars the owner names, their busy times and deletion, kept in the shop's records store or an outside calendar service, with a simulated mode",
   "category": "scheduling/calendars",
@@ -9,7 +9,7 @@
   "provides": [
     {
       "type": "com.clodhub/calendar",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "classes/calendar-class/calendar.json",
       "modules": {
         "server": [
@@ -46,11 +46,11 @@
     },
     {
       "path": "classes/calendar-class/calendar.json",
-      "digest": "5a92a8bcbd7b5f7110384377c4ba649239d300455412239f424ca0929f2e45f6"
+      "digest": "2323e7b928be753f7c629d9a9efed85eb406d568c78ee45911cab7a341eb6476"
     },
     {
       "path": "classes/calendar-class/check.mjs",
-      "digest": "425194c464dccc3b524027e66d6606b349fe4f50ed4ddc4d991160920cd7bba0"
+      "digest": "9f2dc6b2d1a82c844885d05e2cd9dc2bfedfe9204c49c94f15ab698c6796d36a"
     },
     {
       "path": "classes/calendar-class/runtime.mjs",

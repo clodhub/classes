@@ -1,7 +1,7 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/gift-cards-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Gift cards",
   "summary": "Gift cards for an amount, a service or a pack of sessions: online purchase and one-time fulfilment, free cards, lookup and redemption",
   "category": "payments/checkout",
@@ -54,7 +54,7 @@
   "inventory": [
     {
       "path": "classes/gift-cards-class/check.mjs",
-      "digest": "1f965752be99ec75142aabb62c769c5065cf877665b544988205da5ee084df89"
+      "digest": "973cd009ca7fa13ceec9b70a2fc61a747f765fdfd360777457f0aad8019e2c25"
     },
     {
       "path": "classes/gift-cards-class/doubles.mjs",

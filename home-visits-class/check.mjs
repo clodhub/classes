@@ -21,14 +21,14 @@ assert.throws(() => m.settingsFrom({ calloutFee: '-1' }), RangeError);
 assert.equal(typeof m.installedSettings().radiusKm, 'number');
 
 // Eligibility.
-const atHome = ['relaxing-massage', 'deep-tissue-massage'];
+const atHome = ['example-service-1', 'example-service-3'];
 const options = { minimumMinutes: 60, gapMinutes: 5 };
 assert.deepEqual(m.eligibility([], atHome, options), { status: 'ineligible' });
-assert.deepEqual(m.eligibility([{ itemSlug: 'deep-facial', minutes: 60 }], atHome, options), { status: 'ineligible' });
-assert.deepEqual(m.eligibility([{ itemSlug: 'relaxing-massage', minutes: 60 }], atHome, options), { status: 'eligible' });
-assert.deepEqual(m.eligibility([{ itemSlug: 'relaxing-massage', minutes: 30 }, { itemSlug: 'deep-tissue-massage', minutes: 20 }], atHome, options),
+assert.deepEqual(m.eligibility([{ itemSlug: 'example-service-2', minutes: 60 }], atHome, options), { status: 'ineligible' });
+assert.deepEqual(m.eligibility([{ itemSlug: 'example-service-1', minutes: 60 }], atHome, options), { status: 'eligible' });
+assert.deepEqual(m.eligibility([{ itemSlug: 'example-service-1', minutes: 30 }, { itemSlug: 'example-service-3', minutes: 20 }], atHome, options),
   { status: 'duration_shortfall', totalMinutes: 55 });
-assert.deepEqual(m.eligibility([{ itemSlug: 'relaxing-massage', minutes: 30 }, { itemSlug: 'deep-tissue-massage', minutes: 25 }], atHome, options), { status: 'eligible' });
+assert.deepEqual(m.eligibility([{ itemSlug: 'example-service-1', minutes: 30 }, { itemSlug: 'example-service-3', minutes: 25 }], atHome, options), { status: 'eligible' });
 
 // Distances (the source's haversine) and quotes.
 assert.equal(m.distanceKm(base, base), 0);

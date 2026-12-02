@@ -1,15 +1,15 @@
 {
   "format": 3,
   "name": "pkg:clod/com.clodhub/mail-class",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "title": "Mail",
-  "summary": "Transactional email from the shop's server, with addresses from the environment and a simulated outbox",
+  "summary": "Transactional email from an application's server, with addresses from the environment and a simulated outbox",
   "category": "communication/email",
   "presentation": "none",
   "provides": [
     {
       "type": "com.clodhub/mail",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "path": "classes/mail-class/mail.json",
       "modules": {
         "server": [
@@ -45,11 +45,11 @@
   "inventory": [
     {
       "path": "classes/mail-class/check.mjs",
-      "digest": "3c91eec388883373193ec32dbe3f2d88b952f0675a961144e3843849b5baa8c4"
+      "digest": "e2681085c8185255420e8db2fef8a2036de7faa735fc976267a1a0282155c9fa"
     },
     {
       "path": "classes/mail-class/mail.json",
-      "digest": "8617def7c7de201cf06c19a4c8c6d8bea5b5f606e5abce0aacbadc715768f907"
+      "digest": "d82473f2d6bacfe53bc3efc6abd1e43208e2ee03f7b1932d857603eba189ff4d"
     },
     {
       "path": "classes/mail-class/runtime.mjs",
